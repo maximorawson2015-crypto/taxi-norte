@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boca de urna Santa Cruz · Centro de cómputos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1118;--bg2:#121a24;--card:#172230;--ink:#f1f5f9;--mute:#94a3b4;--line:#243243;
+--cel:#4fb3f6;--celD:#1c7fd0;--hot:#ff6b57;--ok:#3ddc97;
+--h0:#1d2937;--h1:#1d3b57;--h2:#1f5f93;--h3:#2a86cf;--h4:#4fb3f6;--h5:#a8dcff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.cd{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+header{border-bottom:1px solid var(--line);padding-block:12px;background:var(--bg)}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(32px,4.4vw,46px);font-weight:800}
+h1 span{color:var(--cel)}
+.live{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px #ff6b5733;animation:pl 1.6s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px #ff6b5700}}
+.paused .dot{background:#667;animation:none;box-shadow:none}
+.clock{font:700 32px "Barlow Condensed",sans-serif;color:var(--ink)}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--cel);border-color:var(--cel);color:#04101c}
+button:focus-visible,select:focus-visible{outline:3px solid var(--cel);outline-offset:2px}
+.hero{padding-block:22px;background:radial-gradient(120% 90% at 30% 0%,#173352 0%,var(--bg) 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.8fr);gap:20px;align-items:stretch}
+.panel{background:#121c28cc;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.lab{font-size:15px;color:var(--mute)}
+.gw{position:relative}
+.gw svg{display:block;width:100%;height:auto}
+.gnum{position:absolute;left:0;right:0;bottom:4px;text-align:center}
+.gnum b{font:800 clamp(64px,8vw,96px)/1 "Barlow Condensed",sans-serif;letter-spacing:-1px}
+.gnum b small{font-size:.45em}
+.gnum div{font-size:15px;color:var(--mute)}
+.lead{margin-top:12px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:15px}
+.pill{border-radius:99px;padding:3px 12px;font-weight:600;font-size:14px}
+.up{color:var(--ok)}.dn{color:var(--hot)}
+#mapw svg{display:block;width:100%;height:auto}
+.mlab{font:600 13px Barlow,sans-serif;fill:var(--ink)}
+.mlab2{font:700 15px "Barlow Condensed",sans-serif}
+.side{display:grid;gap:14px;align-content:start}
+.ring{display:flex;gap:14px;align-items:center}
+.ring svg{width:92px;height:92px;flex:none}
+.kv b{display:block;font:700 30px/1.05 "Barlow Condensed",sans-serif}
+.kv span{font-size:14px;color:var(--mute)}
+.spark{display:block;width:100%;height:40px;margin-top:6px}
+main .two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding-block:28px}
+h2{font-size:28px;font-weight:700;margin-bottom:4px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 14px}
+.bars{display:grid;gap:7px;margin-bottom:30px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 62px 54px;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:22px;background:var(--h0);border-radius:6px;position:relative;overflow:hidden}
+.bar .f{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--celD),var(--cel));transition:width .5s}
+.bar .tr::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:2px dashed #ffffff66}
+.bar .n{font:700 21px "Barlow Condensed",sans-serif;text-align:right}
+.bar .d{font-size:14px;text-align:right}
+.city{margin-bottom:14px}
+.city h3{margin:0 0 6px;font:600 16px Barlow,sans-serif;display:flex;gap:8px;align-items:baseline}
+.city h3 em{font-style:normal;color:var(--mute);font-weight:500;font-size:14px}
+.city h3 b{font:700 20px "Barlow Condensed";margin-left:auto}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 22px}
+.city.w{grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:4px}
+.t{all:unset;box-sizing:border-box;cursor:pointer;border-radius:7px;padding:5px 7px;min-height:52px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.1;background:var(--h0);color:var(--mute);transition:transform .15s}
+.t b{font:700 20px "Barlow Condensed",sans-serif;color:var(--ink)}
+.t.l1{background:var(--h1);color:#cfe3f5}.t.l2{background:var(--h2);color:#e3f1fc}.t.l3{background:var(--h3);color:#fff}
+.t.l4{background:var(--h4);color:#05213a}.t.l4 b,.t.l5 b{color:#04101c}.t.l5{background:var(--h5);color:#05213a}
+.t.off{outline:2px dashed var(--hot);outline-offset:-2px}
+.t.sel{outline:3px solid #fff;outline-offset:1px}
+.t.ping{transform:scale(1.14)}
+.t:focus-visible{outline:3px solid var(--cel)}
+.scale{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);margin:0 0 16px;flex-wrap:wrap}
+.scale i{display:inline-block;width:34px;height:12px;border-radius:3px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:36px}
+.hrs{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:8px}
+.hrs div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:13px;color:var(--mute);white-space:nowrap}
+.hrs i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--cel),var(--celD));min-height:2px;transition:height .5s}
+.hrs .now i{background:linear-gradient(180deg,#fff,var(--cel))}
+.rk{list-style:none;margin:0;padding:0;font-size:15px}
+.rk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.rk small{display:block;color:var(--mute);font-size:13px}
+.rk b{font:700 22px "Barlow Condensed"}
+.phone{background:#05080c;border-radius:40px;padding:12px;box-shadow:0 22px 50px #0008,inset 0 0 0 2px #2a3646}
+.scr{background:#fff;color:#0b0f14;border-radius:30px;overflow:hidden;color-scheme:light}
+.top1{background:linear-gradient(135deg,#1c7fd0,#0d4f8c);color:#fff;padding:20px 18px 14px}
+.top1 .cd{font-size:26px;font-weight:700}
+.top1 p{margin:2px 0 0;font-size:14px;color:#d8ebfa}
+.scr .in{padding:14px 16px 18px}
+label{font-size:14px;color:#5b6570;display:block;margin-bottom:4px}
+select{width:100%;font:16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:1px solid #cfd6dd;padding:0 10px;background:#fff;color:#0b0f14}
+.q{font:700 21px/1.15 "Barlow Condensed",sans-serif;margin:14px 0 8px}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pad button{background:#eef5fc;color:#0b0f14;border:1px solid #cfe0ef;font:700 23px "Barlow Condensed",sans-serif}
+.pad button:active{background:var(--celD);color:#fff}
+.pad .u{font:600 14px Barlow,sans-serif;background:#fff;border-color:#cfd6dd}
+.stat{display:flex;justify-content:space-between;font-size:14px;margin-top:12px;color:#5b6570}
+.stat b{color:#0b0f14;font:700 21px "Barlow Condensed"}
+.ok{min-height:22px;font-size:14px;color:#0d5ea8;margin-top:8px;font-weight:600}
+aside{display:flex;flex-direction:column;gap:26px}
+.feed{list-style:none;margin:0;padding:0;font-size:14px}
+.feed li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.feed time{color:var(--mute)}
+.feed li.me{background:#173352;margin-inline:-8px;padding-inline:8px;border-radius:8px}
+.feed b{font:700 18px "Barlow Condensed"}
+.alert{color:var(--hot);font-weight:600}
+#ch{display:block;width:100%}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:18px}
+footer p{margin:0 0 6px;max-width:900px}
+@media(max-width:1000px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero .side{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>:first-child{grid-column:1/-1}}
+@media(max-width:900px){main .two{grid-template-columns:minmax(0,1fr)}aside{order:-1}.phone{max-width:360px;margin:0 auto;width:100%}}
+@media(max-width:640px){.hero .wrap,.grid3{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:104px minmax(0,1fr) 50px 44px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Boca de urna <span>Santa Cruz</span></h1>
+  <div class="live" id="live"><span class="dot"></span><span>Centro de cómputos · en vivo</span><span class="clock" id="clock">--:--</span></div>
+  <div class="ctl" role="group" aria-label="Velocidad de la simulación">
+    <button id="sp0" data-s="0" aria-pressed="false">Pausa</button>
+    <button id="sp1" data-s="1" aria-pressed="true">1×</button>
+    <button id="sp5" data-s="5" aria-pressed="false">5×</button>
+    <button id="sp20" data-s="20" aria-pressed="false">20×</button>
+    <button id="rst">Reiniciar</button>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="panel">
+    <div class="lab">Intención de voto estimada · Lista propia</div>
+    <div class="gw"><svg id="gauge" viewBox="0 0 300 175" aria-hidden="true"></svg>
+      <div class="gnum"><b id="pct">--</b><div id="mg">margen ±--</div></div></div>
+    <div class="lead" id="lead"></div>
+  </div>
+  <div class="panel" id="mapw">
+    <div class="lab">Mapa de la provincia · tamaño = votos relevados, color = % propio</div>
+    <svg id="smap" viewBox="0 0 420 470" role="img" aria-label="Localidades de Santa Cruz con su porcentaje"></svg>
+  </div>
+  <div class="side">
+    <div class="panel ring"><svg id="ring" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="kv"><span>Participación estimada</span><b id="part">--</b><span id="part2"></span></div></div>
+    <div class="panel kv"><span>Votos relevados por fiscales</span><b id="vt">--</b><span id="vt2"></span></div>
+    <div class="panel kv"><span>Reportes por minuto</span><b id="rpm">--</b><svg class="spark" id="spark" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <div class="panel kv"><span>Escuelas sin señal +20 min</span><b id="off">--</b><span id="es"></span></div>
+  </div>
+</div></section>
+
+<main><div class="wrap two">
+  <section>
+    <h2>Por localidad</h2>
+    <p class="sub">Porcentaje propio y cambio en los últimos 30 minutos. La línea punteada marca el 50%.</p>
+    <div class="bars" id="bars"></div>
+
+    <h2>Cada escuela, en vivo</h2>
+    <p class="sub">Tocá una escuela para abrirla en el celular del fiscal.</p>
+    <div class="scale"><span>Sin datos</span><i style="background:var(--h0)"></i><span>menos de 35%</span><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i><i style="background:var(--h5)"></i><span>más de 55%</span><span style="margin-left:10px;outline:2px dashed var(--hot);padding:0 6px;border-radius:4px">sin señal</span></div>
+    <div id="map"></div>
+  </section>
+
+  <aside>
+    <div>
+      <h2>App del fiscal</h2>
+      <p class="sub">Cada 10 votos, el fiscal cuenta las boletas propias que faltan en el cuarto oscuro y aprieta un número.</p>
+      <div class="phone"><div class="scr">
+        <div class="top1"><div class="cd" id="fEsc">Escuela</div><p id="fLoc">Localidad</p></div>
+        <div class="in">
+          <label for="fsel">Mi escuela</label>
+          <select id="fsel"></select>
+          <div class="q" id="fq">Tanda 1: de estos 10 votos, ¿cuántas boletas nuestras faltan?</div>
+          <div class="pad" id="pad"></div>
+          <div class="ok" id="fok" aria-live="polite"></div>
+          <div class="stat"><span>Votos<br><b id="fv">0</b></span><span>Faltaron<br><b id="fm">0</b></span><span>Escuela<br><b id="fp">--</b></span></div>
+        </div>
+      </div></div>
+    </div>
+    <div>
+      <h2>Últimos reportes</h2>
+      <ul class="feed" id="feed"></ul>
+    </div>
+  </aside>
+</div>
+
+<div class="wrap grid3">
+  <div class="panel">
+    <h2>Cómo viene el día</h2>
+    <p class="sub">Estimación provincial con su margen de error.</p>
+    <svg id="ch" height="210" role="img" aria-label="Evolución de la estimación provincial"></svg>
+  </div>
+  <div class="panel">
+    <h2>Actividad por hora</h2>
+    <p class="sub">Tandas de 10 votos reportadas.</p>
+    <div class="hrs" id="hrs"></div>
+  </div>
+  <div class="panel">
+    <h2>Escuelas destacadas</h2>
+    <p class="sub">Con al menos 100 votos relevados.</p>
+    <ul class="rk" id="rk"></ul>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <p>Escuelas, nombres y direcciones: reales, tomados del Padrón Oficial de Establecimientos Educativos del Ministerio de Educación (actualización 04/2022), 135 edificios de escuelas primarias y secundarias estatales. No es el listado oficial de locales de votación de la Justicia Electoral, que puede incluir otros edificios.</p>
+  <p>Mesas, votos, porcentajes y reportes: simulados para mostrar el funcionamiento. La boca de urna estima la tendencia; el resultado oficial es el escrutinio.</p>
+</div></footer>
+
+<script>
+const ESC=[["CPES N° 12","Dr. Mario Cástulo Paradelo","Antartida Argentina 1164","28 de Noviembre",""],["EPP N° 32","Provincia de Formosa","Antártida Argentina 537 Hermandad","28 de Noviembre",""],["EPP N° 67","Jorge Américo Blachere","Av. Hipólito Yrigoyen 1497 San Juan Bosco","28 de Noviembre",""],["CPES N° 13","Leopoldo Lugones","Juan Gómez 121 Gob. Gregores","Caleta Olivia",""],["CPES N° 20","Gral. José de San Martín","José Koltum 1370 los Pinos","Caleta Olivia",""],["CPES N° 22","Maestro Patagónico Gregorio Álvarez","Lucio V. Mansilla 2545 los Pinos","Caleta Olivia",""],["CPES N° 27","","Gobernador Paradelo 939 8 de Julio","Caleta Olivia",""],["EPP N° 13","Roberto Jorge Payro","Martín Martínez 118 Gobernador Gregores","Caleta Olivia",""],["EPP N° 14","20 de Noviembre","Juan Alvarez 263 Lucila Ortiz","Caleta Olivia",""],["EPP N° 28","Guardia Nacional","Ceferino Namuncurá 2657 20 de Junio","Caleta Olivia",""],["EPP N° 29","Juana Manso","Beauvoir 833 3 de Febrero","Caleta Olivia",""],["EPP N° 36","Antártida Argentina","Azcuénaga 307 Miramar","Caleta Olivia",""],["EPP N° 43","Pedro Bonifacio Palacios Almafuerte","Juan José Paso 423 San Martín","Caleta Olivia",""],["EPP N° 57","José Ingenieros","Julio Omar Benitez 1390 2 de Abril","Caleta Olivia",""],["EPP N° 65","Mar Argentino","San Francisco 920 los Pinos","Caleta Olivia",""],["EPP N° 69","Hielos Continentales","Eva Perón 73 Centro","Caleta Olivia",""],["EPP N° 74","Vientos Sureños","Brasil 521 el Mirador","Caleta Olivia",""],["EPP N° 76","Kimehuen","Las Margaritas 2145 Gran Jardín","Caleta Olivia",""],["EPP N° 79","Dr. Manuel Belgrano","Julio Santos Carpio 575 17 de Octubre","Caleta Olivia",""],["EPP N° 82","","Tierra del Fuego 2062 Rotary Xxiii","Caleta Olivia",""],["EPP N° 88","","Entre Ríos 2784 Rotary Xxiii","Caleta Olivia",""],["Esc. Biología Marina N° 01","Atlántico Sur","Río Santa Cruz S/N","Caleta Olivia",""],["Esc. Industrial N° 01","Gral. Enrique Mosconi","Estrada 435 Centro","Caleta Olivia",""],["CPES N° 09","Policía de Pcia. de Santa Cruz","Julio Argentino Roca 1325","El Calafate",""],["CPES N° 46","","Prof. Norma Rotondo 265","El Calafate",""],["EPP N° 09","Contralmirante Valentín Feilberg","Gobernador Gregores 893 Centro","El Calafate",""],["EPP N° 73","Lago Argentino","Campaña del Desierto 1438","El Calafate",""],["EPP N° 80","María Rosario Avelleira de Villanustre","Prof. Norma Rotondo 53 Cañadón","El Calafate",""],["EPP N° 89","General Manuel Belgrano","José Antonio Pantín 55 Calafate Viejo","El Calafate",""],["Esc. Industrial N° 09","","Los Pioneros 1128","El Calafate",""],["CPES N° 28","Nancy Mabel Arco","Rosa Sepulveda 110","El Chaltén",""],["EPP Rural N° 59","Los Notros","Las Adelas 62","El Chaltén",""],["CPES N° 21","José Font","Julio Argentino Roca 1151","Gobernador Gregores",""],["EPP N° 18","Carlos María Moyano","San Martín 573","Gobernador Gregores",""],["Esc. Hogar Rural N° 02","Héroes de Malvinas","Ruta Provincial 29 - Km 2","Gobernador Gregores",""],["CPES N° 03","José Manuel Estrada","Hipólito Yrigoyen 970 Perón","Las Heras",""],["CPES N° 44","","O´Higgins 350","Las Heras",""],["EPP N° 03","Benjamín Zorrilla","Gobernador Gregores 854","Las Heras",""],["EPP N° 53","Julia del Carmen Gómez","Puerto Deseado 47 Don Bosco","Las Heras",""],["EPP N° 64","","13 de Diciembre 1050 Perón","Las Heras",""],["EPP N° 77","Huellas del Viento","Calafate S/N Guemes","Las Heras",""],["EPP N° 84","","Sarmiento 494 Centro","Las Heras",""],["Esc. Industrial N° 07","","Leandro Alem y Rivadavia","Las Heras",""],["CPES N° 15","Carlos María Moyano","Perito Moreno 253","Los Antiguos",""],["EPP N° 17","Policía Federal Argentina","Cruz del Sur 29","Los Antiguos",""],["EPP N° 94","Francisco P. Moreno","Tehuelches 79","Los Antiguos",""],["Esc. Industrial (SEDE LA)","","Perito Moreno 253 en Edificio Cpes 15","Los Antiguos",""],["CPES N° 35","","Fuentes del Coyle Est. Fuentes del Coyle","Parajes rurales","Esperanza"],["EPP N° 07","Mercedes Merchi Fernandez","José Manuel Estrada S/N","Parajes rurales","Jaramillo"],["EPP N° 20","Malvinas Argentinas","Colón S/N","Parajes rurales","Fitz Roy"],["EPP N° 21","Provincia del Chubut","Belgrano S/N","Parajes rurales","Koluel Kaike"],["EPP N° 23","26 de Junio","Caimancito 6095 y.P.F.","Parajes rurales","Cañadón Seco"],["EPP N° 30","Julia Dufour","B° Medio S/N Julia Dufour","Parajes rurales","Julia Dufour"],["EPP N° 50","Monseñor Juan Cagliero","Barrio Militar N° 2 Militar","Parajes rurales","Rospentek"],["EPP Rural N° 16","Rvdo. Padre Federico Torres","Campaña del Desierto S/N","Parajes rurales","Tres Lagos"],["EPP Rural N° 24","Cacique Cilcacho","Ruta Provincial 2 - Km 23 Camusu Aike","Parajes rurales","Estancia Camasu Aike"],["EPP Rural N° 25","Cacique Casimiro Bigua","Ruta Nacional 40 - Km 330 Estancia Glencross","Parajes rurales","Estancia Glencross"],["EPP Rural N° 26","Gendarmería Nacional","Ruta Provincial 59 - Km 5 Paraje las Vegas","Parajes rurales","Estancia Las Vegas"],["EPP Rural N° 31","Gendarme Argentino","Ruta Provincial 1 - Km 61 Estancia el Cóndor","Parajes rurales","Estancia El Condor"],["EPP Rural N° 34","Francisco Antonio Rizzuto","Fuentes del Coyle","Parajes rurales","Fuentes del Coyle"],["EPP Rural N° 37","Padre de la Patria","Ruta Nacional 40 - Km 242 Bella Vista","Parajes rurales","Bella Vista"],["EPP Rural N° 42","Patrulla Soberanía","Av. San Martín 120","Parajes rurales","Hipólito Yrigoyen"],["EPP Rural N° 48","Policía de Santa Cruz","Ruta Nacional 40 - Km 1211 Bajo Caracoles","Parajes rurales","Bajo Caracoles"],["EPP Rural N° 51","","Ruta 281 - Km 20 Cc 274","Parajes rurales","Tellier"],["CPES N° 05","Martín Miguel de Güemes","Colón 1577","Perito Moreno",""],["EPP N° 12","Remedios Escalada de San Martín","Estrada 980","Perito Moreno",""],["EPP N° 72","Pioneros del Sur","Colón 1973 112 Viviendas","Perito Moreno",""],["Esc. Industrial N° 11","","Belgrano S/N","Perito Moreno",""],["CPES N° 14","Pueblos Originarios","Mariano Moreno 1222 Malvinas","Pico Truncado",""],["CPES N° 45","","Julio Argentino Roca 620 Centro","Pico Truncado",""],["CPES N° 48","","Jose Fuchs 451","Pico Truncado",""],["EPP N° 08","Capitán de los Andes","Sarmiento 688","Pico Truncado",""],["EPP N° 35","Félix Gregorio Frías","Ramón Lista 716","Pico Truncado",""],["EPP N° 40","Gustavo Martínez Zuviría","Pellegrini 1047 Sur","Pico Truncado",""],["EPP N° 45","Patagonia Argentina","Saavedra 322","Pico Truncado",""],["EPP N° 52","Domingo Miguel Gimenez Faraldo","España 461 Perón","Pico Truncado",""],["EPP N° 85","","Belgrano 172 el Huemul","Pico Truncado",""],["Esc. Industrial N° 02","Jorge Papatanasi","España 1075 400 Viviendas","Pico Truncado",""],["CPES N° 01","Juan Francisco Tognon","Simón Bolívar 421","Piedra Buena",""],["CPES N° 49","","Gobernador Gregores 741","Piedra Buena",""],["EPP N° 06","Isla Pavón","Jose Menendez 178","Piedra Buena",""],["EPP N° 86","Paso Ibañez","Heriberto Cobeñas 1232","Piedra Buena",""],["EPP N° 93","","Cipriano García 386 118 Viviendas","Piedra Buena",""],["CPES N° 24","17 de Agosto","Mariano Moreno 230","Puerto Deseado",""],["EPP N° 05","Capitán Antonio Oneto","Estrada 1163","Puerto Deseado",""],["EPP N° 56","Krewen Kau","Venezuela 1230 Centenario","Puerto Deseado",""],["EPP N° 66","Fuerte San Carlos","Capitán Oneto 1355","Puerto Deseado",""],["EPP N° 87","Soldados de Malvinas","Ingeniero Portela 1549","Puerto Deseado",""],["Esc. Industrial N° 03","Oscar Smith","Prefectura Naval Argentina 91","Puerto Deseado",""],["CPES N° 02","Floridablanca","Alberdi 1759 200 Viviendas","Puerto San Julián",""],["EPP N° 04","Florentino Ameghino","Vieytes 775","Puerto San Julián",""],["EPP N° 75","Santo Giuliano de Cesarea","Charles Darwin 1651","Puerto San Julián",""],["Esc. Industrial N° 08","","Av. San Martín 783","Puerto San Julián",""],["CPES N° 08","Naciones Unidas","Alferez Balestra 556","Puerto Santa Cruz",""],["EPP N° 02","Domingo Faustino Sarmiento","25 de Mayo 460","Puerto Santa Cruz",""],["Esc. Industrial (SEDE PSC)","","Av. Avellaneda 1110 en el Edificio del Cic","Puerto Santa Cruz",""],["CPES N° 07","Dr. Julio Ladvocat","Don Bosco 105 Centro","Río Gallegos",""],["CPES N° 10","Gob. Juan Manuel Gregores","Perito Moreno 630 Gregores","Río Gallegos",""],["CPES N° 11","Gral. Julio Argentino Roca","Bella Vista 660","Río Gallegos",""],["CPES N° 17","Mario Cástulo Paradelo","Juan Díaz de Solís 1147","Río Gallegos",""],["CPES N° 19","Cincuentenario de Lu12","Alvear 1427 Belgrano","Río Gallegos",""],["CPES N° 25","Lago del Desierto","Alberdi 518 Centro","Río Gallegos",""],["CPES N° 26","Paula A. de Sarmiento","Belgrano 390","Río Gallegos",""],["CPES N° 36","Maca Tobiano","Av. Félix Riquez S/N","Río Gallegos",""],["CPES N° 38","Juana Azurduy","Perito Moreno 630","Río Gallegos",""],["EPP N° 01","Hernando de Magallanes","Maipu 53 Centro","Río Gallegos",""],["EPP N° 10","Hipólito Yrigoyen","Av. de los Inmigrantes 700","Río Gallegos",""],["EPP N° 11","Sesquicent. de la Revolución de Mayo","Perito Moreno 590 Gregores","Río Gallegos",""],["EPP N° 15","Pcia. de Santiago del Estero","Pellegrini 365 el Puerto","Río Gallegos",""],["EPP N° 19","Comandante Luis Piedra Buena","Av. Presidente Nestor C. Kirchner 1432 Centro","Río Gallegos",""],["EPP N° 33","Comis. Insp. Victoriano Eduardo Taret","Ricardo Alfonsín 1390 el Puerto","Río Gallegos",""],["EPP N° 38","General San Martín","Cañadón Seco 400 A.P.A.P.","Río Gallegos",""],["EPP N° 39","Pablo Vi","Colón 520 Guemes","Río Gallegos",""],["EPP N° 41","República de Venezuela","Las Piedras 1158 2 de Abril","Río Gallegos",""],["EPP N° 44","19 de Diciembre","San José Obrero 654 del Carmen","Río Gallegos",""],["EPP N° 46","Integración Latinoamericana","Jaramillo 620 225 Viviendas","Río Gallegos",""],["EPP N° 47","Nuestra Señora de Loreto","Av. Eva Perón 1351 Jorge Newbery","Río Gallegos",""],["EPP N° 55","Vapor Transporte Villarino","Av. Presidente Perón 454","Río Gallegos",""],["EPP N° 58","Crucero Ara General Belgrano","Belgrano 1386 Belgrano","Río Gallegos",""],["EPP N° 61","Celia Suarez de Susacasa","Benito Pérez Galdós 2150 Evita","Río Gallegos",""],["EPP N° 62","René Gerónimo Favaloro","Luis Gotti 577 213 Viviendas","Río Gallegos",""],["EPP N° 63","Piloto Capitán Danilo Rubén Bolzán","José Ingenieros 1850 Gaucho Rivero","Río Gallegos",""],["EPP N° 70","Dr. Julio Ladvocat","Errázuriz 145 Centro","Río Gallegos",""],["EPP N° 71","Pioneros de Santa Cruz","William Hallyday 183 el Jardín","Río Gallegos",""],["EPP N° 78","Soldado José Honorio Ortega","Comodoro Py 361 Jardín","Río Gallegos",""],["EPP N° 81","Padre Juan Barrio Herrero","Ameghino 1218 400 Departamentos","Río Gallegos",""],["EPP N° 83","Ciudad del Centenario","Ituzaingó 689 Belgrano","Río Gallegos",""],["EPP N° 91","Papa Francisco","Calle 16 Esq. Calle 21 San Benito","Río Gallegos",""],["Esc. Industrial N° 04","José Menéndez","Mitre 291","Río Gallegos",""],["Esc. Industrial N° 06","Xº Brigada Aérea","Ruta Nacional 3 Km 2601","Río Gallegos",""],["CPES N° 04","Perito F. Pascacio Moreno","José Hernández 221 Santa Cruz","Río Turbio",""],["EPP N° 54","Wolf Schcolnik","Av. San Martín 17 Don Bosco","Río Turbio",""],["EPP N° 60","Ingeniero Neo Zuliani","Glaciar Bolados 221 Hielos Continentales","Río Turbio",""],["EPP N° 68","Profesor Gerardo Menna","Av. Segundo Villagra 238 los Coihues","Río Turbio",""],["Esc. Industrial N° 05","Tte. de Navio Agustín del Castillo","Av. y.C.F. 50 Islas Malvinas","Río Turbio",""]];
+{
+const GEO={"Río Gallegos":[-51.62,-69.22,.47],"Caleta Olivia":[-46.44,-67.52,.39],"Pico Truncado":[-46.8,-67.96,.43],"Las Heras":[-46.54,-68.93,.41],"El Calafate":[-50.34,-72.27,.52],"Puerto Deseado":[-47.75,-65.9,.49],"Río Turbio":[-51.53,-72.34,.55],"28 de Noviembre":[-51.58,-72.21,.53],"Piedra Buena":[-49.98,-68.91,.5],"Puerto San Julián":[-49.31,-67.73,.46],"Los Antiguos":[-46.55,-71.62,.44],"Perito Moreno":[-46.59,-70.93,.45],"Gobernador Gregores":[-48.75,-70.25,.51],"Puerto Santa Cruz":[-50.02,-68.52,.48],"El Chaltén":[-49.33,-72.89,.37],"Parajes rurales":[null,null,.56]};
+const CITIES=Object.keys(GEO).sort((a,b)=>ESC.filter(e=>e[3]===b).length-ESC.filter(e=>e[3]===a).length);
+const OPEN=480,CLOSE=1080,START=822,PAD=350;
+const $=id=>document.getElementById(id);
+let seed,S,hist,clock,reports,feed,speed=1,selId=0,mine=[],hourly,rpmH,shown=null;
+const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const fmt=n=>Math.round(n).toLocaleString('es-AR');
+const pc=(p,d=1)=>p==null?'--':(p*100).toFixed(d).replace('.',',');
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
+const lvl=p=>p==null?0:p<.35?1:p<.42?2:p<.48?3:p<.55?4:5;
+const COL=['#1d2937','#1d3b57','#1f5f93','#2a86cf','#4fb3f6','#a8dcff'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function build(){
+  seed=20261215;hist=[];reports=0;feed=[];mine=[];clock=OPEN;hourly=Array(10).fill(0);rpmH=[];
+  S=ESC.map((e,i)=>{
+    const city=e[3],big=city==='Río Gallegos'||city==='Caleta Olivia',rural=city==='Parajes rurales';
+    const mesas=rural?1+Math.floor(rnd()*2):big?6+Math.floor(rnd()*10):3+Math.floor(rnd()*8);
+    return {id:i,code:e[0],name:e[1],addr:e[2],city,place:e[4]||city,mesas,
+      p:Math.min(.8,Math.max(.15,GEO[city][2]+(rnd()-.5)*.18)),v:0,m:0,last:null,
+      die:rnd()<.05?620+rnd()*300:9999,h:[]};
+  });
+  selId=S.findIndex(s=>s.city==='Río Gallegos');
+  while(clock<START)step(1);
+}
+function report(s,miss,me){
+  s.v+=10;s.m+=miss;s.last=clock;reports++;
+  const hi=Math.min(9,Math.floor((clock-OPEN)/60));hourly[hi]++;
+  feed.unshift({t:clock,s,miss,me});if(feed.length>40)feed.length=40;
+}
+const curve=t=>1+.6*Math.sin(Math.PI*(t-OPEN)/(CLOSE-OPEN));
+function step(min){
+  for(let k=0;k<min;k++){
+    if(clock>=CLOSE)return;
+    clock++;let c=0;
+    for(const s of S){
+      if(clock>s.die)continue;
+      const rate=s.mesas*PAD*.72/(CLOSE-OPEN)/10*curve(clock)*.9;
+      let n=Math.floor(rate)+(rnd()<rate%1?1:0);c+=n;
+      while(n--){let miss=0;for(let j=0;j<10;j++)if(rnd()<s.p)miss++;report(s,miss,false)}
+    }
+    rpmH.push(c);if(rpmH.length>60)rpmH.shift();
+    if(clock%10===0){const T=tot(S);hist.push([clock,T.p,T.v])}
+    if(clock%10===0)for(const s of S)s.h.push([clock,s.v,s.m]);
+  }
+}
+function tot(L){let v=0,m=0;for(const s of L){v+=s.v;m+=s.m}return {v,m,p:v?m/v:null}}
+function past(L,mins){ // estimate 30 min ago
+  const t=clock-mins;let v=0,m=0;
+  for(const s of L){let r=null;for(let i=s.h.length-1;i>=0;i--)if(s.h[i][0]<=t){r=s.h[i];break}if(r){v+=r[1];m+=r[2]}}
+  return v?m/v:null;
+}
+function arc(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0} ${y0}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}`}
+
+function gauge(p){
+  const cx=150,cy=150,r=120,A=t=>Math.PI+t*Math.PI;let g='';
+  g+=`<path d="${arc(cx,cy,r,A(0),A(1))}" stroke="#243243" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+  if(p!=null){g+=`<path d="${arc(cx,cy,r,A(0),A(Math.max(.001,p)))}" stroke="url(#gg)" stroke-width="22" fill="none" stroke-linecap="round"/>`;}
+  for(let i=0;i<=10;i++){const a=A(i/10),r1=r-18,r2=r-(i%5?24:30);g+=`<line x1="${cx+r1*Math.cos(a)}" y1="${cy+r1*Math.sin(a)}" x2="${cx+r2*Math.cos(a)}" y2="${cy+r2*Math.sin(a)}" stroke="${i===5?'#fff':'#5b6b7d'}" stroke-width="${i===5?3:2}"/>`}
+  g+=`<text x="${cx}" y="${cy-r+46}" text-anchor="middle" font-size="13" fill="#94a3b4">50%</text><text x="${cx-r}" y="${cy+20}" text-anchor="middle" font-size="13" fill="#94a3b4">0</text><text x="${cx+r}" y="${cy+20}" text-anchor="middle" font-size="13" fill="#94a3b4">100</text>`;
+  $('gauge').innerHTML=`<defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#1c7fd0"/><stop offset="1" stop-color="#a8dcff"/></linearGradient></defs>`+g;
+}
+function smap(){
+  const W=420,H=470,x=lo=>60+(lo+73.2)/(73.2-65.6)*(W-120),y=la=>40+(-46.2-la)/(52.0-46.2)*(H-90);
+  let g='';
+  for(const la of [-47,-48,-49,-50,-51]){g+=`<line x1="10" x2="${W-10}" y1="${y(la)}" y2="${y(la)}" stroke="#243243" stroke-dasharray="2 6"/><text x="34" y="${y(la)-4}" font-size="13" fill="#4d5d70">${-la}° S</text>`}
+  g+=`<text x="${W-24}" y="${y(-48.6)}" text-anchor="end" font-size="14" fill="#3e6f99" font-style="italic">Océano</text><text x="${W-24}" y="${y(-48.6)+17}" text-anchor="end" font-size="14" fill="#3e6f99" font-style="italic">Atlántico</text>`;
+  g+=`<text x="18" y="${y(-49.9)}" font-size="14" fill="#5b6b7d" font-style="italic" transform="rotate(-90 18 ${y(-49.9)})">Cordillera de los Andes</text>`;
+  const pts=CITIES.filter(c=>GEO[c][0]!=null).map(c=>{const L=S.filter(s=>s.city===c),T=tot(L);return {c,T,X:x(GEO[c][1]),Y:y(GEO[c][0])}}).sort((a,b)=>b.T.v-a.T.v);
+  const mx=Math.max(1,...pts.map(p=>p.T.v));
+  for(const p of pts){const r=6+30*Math.sqrt(p.T.v/mx);g+=`<circle cx="${p.X}" cy="${p.Y}" r="${r}" fill="${COL[lvl(p.T.p)]}" fill-opacity=".9" stroke="#0c1118" stroke-width="2"><title>${esc(p.c)}: ${pc(p.T.p)}%</title></circle>`;p.r=r}
+  const lab={"Río Turbio":[1,-1.3],"28 de Noviembre":[1,1.2],"El Calafate":[1,0],"El Chaltén":[1,-1.3],"Los Antiguos":[-1,1.6],"Perito Moreno":[1,-1.3],"Las Heras":[-1,1.9],"Pico Truncado":[1,1],"Caleta Olivia":[1,-1],"Puerto Deseado":[-1,1.3],"Piedra Buena":[-1,-1],"Puerto Santa Cruz":[1,1],"Puerto San Julián":[-1,0],"Gobernador Gregores":[1,0],"Río Gallegos":[1,0]};
+  for(const p of pts){const [dx,dy]=lab[p.c]||[1,0];const tx=p.X+dx*(p.r+5),ty=p.Y+dy*(p.r*.6+8)+5;
+    g+=`<text x="${tx}" y="${ty}" text-anchor="${dx<0?'end':'start'}" class="mlab">${esc(p.c)} <tspan class="mlab2" fill="${p.T.p!=null&&p.T.p>=.5?'#a8dcff':'#cfe3f5'}">${pc(p.T.p,0)}%</tspan></text>`}
+  $('smap').innerHTML=g;
+}
+function ring(v){
+  const r=40,c=2*Math.PI*r;
+  $('ring').innerHTML=`<circle cx="50" cy="50" r="${r}" stroke="#243243" stroke-width="12" fill="none"/><circle cx="50" cy="50" r="${r}" stroke="#3ddc97" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${c*v} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="#f1f5f9" font-family="Barlow Condensed">${Math.round(v*100)}%</text>`;
+}
+function spark(){
+  const sv=$('spark'),W=sv.clientWidth||200,H=40,mx=Math.max(1,...rpmH);
+  const pts=rpmH.map((v,i)=>`${i/(Math.max(1,rpmH.length-1))*W},${H-2-(v/mx)*(H-6)}`).join(' ');
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  sv.innerHTML=`<polyline points="0,${H} ${pts} ${W},${H}" fill="#4fb3f633" stroke="none"/><polyline points="${pts}" fill="none" stroke="#4fb3f6" stroke-width="2"/>`;
+}
+function tween(to){
+  const el=$('pct');if(to==null){el.innerHTML='--<small>%</small>';return}
+  const from=shown??to,t0=performance.now(),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;shown=to;
+  const f=n=>{const k=rm?1:Math.min(1,(n-t0)/600),v=from+(to-from)*k;el.innerHTML=pc(v)+'<small>%</small>';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+}
+function render(){
+  $('clock').textContent=clock>=CLOSE?'18:00 · cierre':hhmm(clock);
+  const T=tot(S),p=T.p,mg=p==null?null:1.96*Math.sqrt(p*(1-p)/T.v);
+  tween(p);gauge(p);
+  $('mg').textContent=mg==null?'margen ±--':'margen ±'+pc(mg)+' pts · 95% de confianza';
+  const p30=past(S,30),dl=p!=null&&p30!=null?(p-p30)*100:0;
+  const lead=p==null?'':p-mg>.5?'<span class="pill" style="background:#3ddc9722;color:#3ddc97">Por encima del 50%</span>':p+mg<.5?'<span class="pill" style="background:#ff6b5722;color:#ff6b57">Por debajo del 50%</span>':'<span class="pill" style="background:#ffffff14">Empate técnico con el 50%</span>';
+  $('lead').innerHTML=lead+`<span class="${dl>=0?'up':'dn'}">${dl>=0?'▲':'▼'} ${pc(Math.abs(dl)/100,1)} pts en 30 min</span>`;
+  const pad=S.reduce((a,s)=>a+s.mesas*PAD,0),x=Math.max(0,Math.min(1,(clock-OPEN)/(CLOSE-OPEN)));
+  const emit=.72*(x+.6*(1-Math.cos(Math.PI*x))/Math.PI)/(1+1.2/Math.PI);
+  ring(Math.max(0,emit));$('part').textContent=fmt(pad*Math.max(0,emit))+' votos';$('part2').textContent='de '+fmt(pad)+' electores en estas escuelas';
+  $('vt').textContent=fmt(T.v);$('vt2').textContent=fmt(reports)+' tandas de 10 votos';
+  const lastm=rpmH.slice(-10);$('rpm').textContent=lastm.length?Math.round(lastm.reduce((a,b)=>a+b,0)/lastm.length):'--';spark();
+  const offL=S.filter(s=>s.last!=null&&clock-s.last>20&&clock<CLOSE);
+  $('off').textContent=offL.length;$('off').style.color=offL.length?'var(--hot)':'';
+  $('es').textContent=S.filter(s=>s.v>0).length+' de '+S.length+' escuelas reportaron';
+  smap();
+  // bars
+  const rows=CITIES.map(c=>{const L=S.filter(s=>s.city===c);const t=tot(L),q=past(L,30);return {c,t,d:t.p!=null&&q!=null?(t.p-q)*100:0}});
+  $('bars').innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r.c)}</span><div class="tr"><div class="f" style="width:${r.t.p==null?0:r.t.p*100}%"></div></div><span class="n">${pc(r.t.p)}</span><span class="d ${r.d>=0?'up':'dn'}">${r.d>=0?'▲':'▼'}${pc(Math.abs(r.d)/100)}</span></div>`).join('');
+  // tiles
+  $('map').innerHTML=CITIES.map(c=>{
+    const L=S.filter(s=>s.city===c),cp=tot(L).p;
+    return `<div class="city${L.length>=6?' w':''}"><h3>${esc(c)}<em>${L.length} ${L.length>1?'escuelas':'escuela'}</em><b>${pc(cp)}%</b></h3><div class="tiles">${L.map(s=>{
+      const sp=s.v?s.m/s.v:null,off=s.last!=null&&clock-s.last>20&&clock<CLOSE;
+      return `<button class="t l${lvl(sp)}${off?' off':''}${s.id===selId?' sel':''}" data-id="${s.id}" title="${esc(s.code+' '+s.name+' · '+s.addr+', '+s.place+' · '+s.mesas+' mesas · '+fmt(s.v)+' votos relevados'+(off?' · sin señal desde las '+hhmm(s.last):''))}"><span>${esc(s.code.replace(' N° ',' '))}</span><b>${sp==null?'—':Math.round(sp*100)+'%'}</b></button>`}).join('')}</div></div>`;
+  }).join('');
+  // hourly
+  const ch=Math.min(9,Math.floor((clock-OPEN)/60)),mx=Math.max(1,...hourly);
+  $('hrs').innerHTML=hourly.map((h,i)=>`<div class="${i===ch&&clock<CLOSE?'now':''}"><span>${h?(h>=1000?(h/1000).toFixed(1).replace('.',',')+'k':h):''}</span><i style="height:${h/mx*100}%"></i>${8+i}h</div>`).join('');
+  // ranking
+  const ok=S.filter(s=>s.v>=100).sort((a,b)=>b.m/b.v-a.m/a.v);
+  const li=s=>`<li><span>${esc(s.code)} · ${esc(s.place)}<small>${esc(s.name)}</small></span><b>${pc(s.m/s.v)}%</b></li>`;
+  $('rk').innerHTML=ok.length?`<li style="border:0;color:var(--ok);font-weight:600">Más altas</li>`+ok.slice(0,3).map(li).join('')+`<li style="border:0;color:var(--hot);font-weight:600;padding-top:12px">Más bajas</li>`+ok.slice(-3).reverse().map(li).join(''):'<li>Todavía sin datos</li>';
+  // feed
+  $('feed').innerHTML=feed.slice(0,9).map(f=>`<li class="${f.me?'me':''}"><time>${hhmm(f.t)}</time><span>${esc(f.s.code)} · ${esc(f.s.place)}${f.me?' · <strong>vos</strong>':''}</span><b>${f.miss}/10</b></li>`).join('')
+    +(offL.length?`<li><time></time><span class="alert">Sin señal: ${offL.slice(0,3).map(s=>esc(s.code+' ('+s.place+')')).join(', ')}${offL.length>3?' y '+(offL.length-3)+' más':''}</span><b></b></li>`:'');
+  phone();draw();
+}
+function phone(){
+  const s=S[selId];
+  $('fEsc').textContent=s.code;$('fLoc').textContent=s.name+' · '+s.place+' · '+s.mesas+' mesas';
+  $('fq').textContent='Tanda '+(s.v/10+1)+': de estos 10 votos, ¿cuántas boletas nuestras faltan?';
+  $('fv').textContent=fmt(s.v);$('fm').textContent=fmt(s.m);$('fp').textContent=s.v?pc(s.m/s.v)+'%':'--';
+  if($('fsel').value!==String(selId))$('fsel').value=selId;
+}
+function draw(){
+  const svg=$('ch'),W=svg.clientWidth||360,H=210,pl=38,pr=10,pt=10,pb=26;
+  const x=t=>pl+(t-OPEN)/(CLOSE-OPEN)*(W-pl-pr),y=v=>pt+(1-(v-.3)/.3)*(H-pt-pb),cl=v=>Math.min(.6,Math.max(.3,v));
+  let g='';
+  for(const v of [.3,.4,.5,.6])g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#fff" stroke-opacity="${v===.5?.4:.08}" ${v===.5?'stroke-dasharray="4 4"':''}/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="#94a3b4">${v*100}%</text>`;
+  for(let h=8;h<=18;h+=2)g+=`<text x="${x(h*60)}" y="${H-6}" text-anchor="middle" font-size="13" fill="#94a3b4">${h}h</text>`;
+  const H2=hist.filter(h=>h[1]!=null);
+  if(H2.length){
+    const m=h=>1.96*Math.sqrt(h[1]*(1-h[1])/h[2]);
+    const up=H2.map(h=>`${x(h[0])},${y(cl(h[1]+m(h)))}`),dn=H2.map(h=>`${x(h[0])},${y(cl(h[1]-m(h)))}`).reverse();
+    g+=`<polygon points="${up.concat(dn).join(' ')}" fill="#4fb3f633"/>`;
+    const pts=H2.map(h=>`${x(h[0])},${y(cl(h[1]))}`);
+    g+=`<polyline fill="none" stroke="#4fb3f6" stroke-width="3" stroke-linejoin="round" points="${pts.join(' ')}"/>`;
+    const l=H2[H2.length-1];g+=`<circle cx="${x(l[0])}" cy="${y(cl(l[1]))}" r="5" fill="#fff"/>`;
+  }
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+function setSpeed(s){speed=s;document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===s)));$('live').classList.toggle('paused',s===0)}
+
+build();
+$('fsel').innerHTML=S.map(s=>`<option value="${s.id}">${esc(s.code)} · ${esc(s.place)}</option>`).join('');
+$('pad').innerHTML=[...Array(11).keys()].map(n=>`<button data-n="${n}" aria-label="Faltan ${n}">${n}</button>`).join('')+'<button class="u" id="undo">Deshacer</button>';
+render();
+
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>setSpeed(+b.dataset.s)));
+$('rst').addEventListener('click',()=>{build();shown=null;setSpeed(1);render()});
+$('fsel').addEventListener('change',e=>{selId=+e.target.value;render()});
+$('map').addEventListener('click',e=>{const t=e.target.closest('.t');if(!t)return;selId=+t.dataset.id;render();$('fsel').focus()});
+$('pad').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const s=S[selId];
+  if(b.id==='undo'){
+    const last=mine.pop();if(!last){$('fok').textContent='No hay nada para deshacer.';return}
+    last.s.v-=10;last.s.m-=last.miss;reports--;hourly[Math.min(9,Math.floor((last.t-OPEN)/60))]--;const i=feed.indexOf(last);if(i>=0)feed.splice(i,1);
+    $('fok').textContent='Se borró la última tanda.';render();return;
+  }
+  if(clock>=CLOSE){$('fok').textContent='La votación ya cerró.';return}
+  const n=+b.dataset.n;report(s,n,true);mine.push(feed[0]);
+  $('fok').textContent='Enviado: '+n+' de 10 a las '+hhmm(clock)+'. Ya figura en el tablero.';
+  render();
+  const t=document.querySelector(`.t[data-id="${s.id}"]`);if(t){t.classList.add('ping');setTimeout(()=>t.classList.remove('ping'),300)}
+});
+const ro=new ResizeObserver(()=>{draw();spark()});ro.observe($('ch'));
+setInterval(()=>{if(!speed||clock>=CLOSE)return;step(speed);render()},1500);
+}
+</script>
+</body>
+</html>
